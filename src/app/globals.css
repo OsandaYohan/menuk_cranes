@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1822;
+  --color-ink-2: #16232f;
+  --color-steel-50: #f5f7f9;
+  --color-steel-100: #e9edf1;
+  --color-steel-200: #d3dae1;
+  --color-steel-300: #aeb9c4;
+  --color-steel-500: #6b7a89;
+  --color-steel-700: #3b4856;
+  --color-brand: #f2a900;
+  --color-brand-dark: #c98c00;
+  --color-brand-soft: #fff4d6;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #128c4b;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-dark;
+}
+
+/* Neutral stand-in for photos that arrive in phase 2. Keeps the final aspect ratio. */
+@utility placeholder-surface {
+  background-color: var(--color-steel-100);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 14px,
+    rgb(14 24 34 / 0.035) 14px 28px
+  );
+}

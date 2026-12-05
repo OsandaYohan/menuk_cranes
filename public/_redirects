@@ -1,0 +1,28 @@
+# Cloudflare Pages redirects and rewrites (Next.js redirects don't run in a static export).
+
+# Sanity Studio is a single-page app: serve it for every /studio path.
+/studio/*            /studio              200
+
+# Old WordPress URLs, so Google rankings and shared links keep working.
+/home-menuk-cranes    /                    301
+/home-menuk-cranes/   /                    301
+/available-cranes     /cranes              301
+/available-cranes/    /cranes              301
+/contact-us           /contact             301
+/contact-us/          /contact             301
+/about-us             /about               301
+/about-us/            /about               301
+/kato                 /cranes/kato         301
+/kato/                /cranes/kato         301
+/tadano               /cranes/tadano       301
+/tadano/              /cranes/tadano       301
+/kobelco              /cranes/kobelco      301
+/kobelco/             /cranes/kobelco      301
+/kato-kr-22h          /cranes?q=KR-22H     301
+/kato-kr-22h/         /cranes?q=KR-22H     301
+/kobelco-rk-70        /cranes?q=RK-70      301
+/kobelco-rk-70/       /cranes?q=RK-70      301
+/tadano-tr-80         /cranes?q=TR-80      301
+/tadano-tr-80/        /cranes?q=TR-80      301
+/rent-or-buy          /cranes              301
+/rent-or-buy/         /cranes              301
