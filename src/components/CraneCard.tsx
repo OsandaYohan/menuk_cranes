@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { craneName, formatNumber, typeLabel, whatsappLink } from "@/lib/crane";
+import { craneName, formatNumber, tempCranePhoto, typeLabel, whatsappLink } from "@/lib/crane";
 import type { CraneCard as CraneCardT } from "@/lib/types";
 import { ImageSlot } from "./ImageSlot";
 import { StatusBadge } from "./StatusBadge";
@@ -18,7 +18,7 @@ export function CraneCard({ crane, priority }: { crane: CraneCardT; priority?: b
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-steel-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <Link href={href} className="relative block" tabIndex={-1} aria-hidden>
-        <ImageSlot ratio="4/3" image={crane.mainImage} alt={name} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" priority={priority} compact />
+        <ImageSlot ratio="4/3" image={crane.mainImage?.asset ? crane.mainImage : tempCranePhoto(crane.brand)} alt={name} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" priority={priority} compact />
         <StatusBadge status={crane.status} className="absolute top-3 left-3" />
       </Link>
       <div className="flex flex-1 flex-col p-5">

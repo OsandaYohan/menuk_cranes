@@ -7,7 +7,7 @@ import { ImageSlot } from "./ImageSlot";
 type Img = SanityImage & { _key?: string };
 
 /** Main 4:3 photo with thumbnails. Shows placeholder slots until photos are uploaded. */
-export function CraneGallery({ images, name }: { images: Img[]; name: string }) {
+export function CraneGallery({ images, name, fallback }: { images: Img[]; name: string; fallback?: string }) {
   const [active, setActive] = useState(0);
   const hasPhotos = images.length > 0;
   const thumbs: (Img | null)[] = hasPhotos ? images : Array.from({ length: 6 }, () => null);
@@ -15,7 +15,7 @@ export function CraneGallery({ images, name }: { images: Img[]; name: string }) 
 
   return (
     <div>
-      <ImageSlot ratio="4/3" image={current} alt={current?.alt || name} label="Crane main photo" priority className="rounded-lg" sizes="(min-width: 1024px) 60vw, 100vw" />
+      <ImageSlot ratio="4/3" image={current ?? fallback} alt={current?.alt || name} label="Crane main photo" priority className="rounded-lg" sizes="(min-width: 1024px) 60vw, 100vw" />
       <ul className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
         {thumbs.map((img, i) => (
           <li key={img?._key ?? i}>
