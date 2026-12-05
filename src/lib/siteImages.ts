@@ -11,24 +11,24 @@ type Temp = { id: string; alt: string; credit: string; page: string };
 const u = (id: string, alt: string, credit: string, page: string): Temp => ({ id, alt, credit, page });
 
 export const imageSlots = {
-  homeHero: { title: "Home: hero banner", group: "home", temp: u("photo-1781356857510-0be2172fecc1", "Mobile crane in an industrial yard", "Jindřich Krumhanzl", "https://unsplash.com/photos/yellow-crane-in-a-sunny-industrial-yard-6fSfmrjqulw") },
+  homeHero: { title: "Home: hero banner", group: "home", temp: u("photo-1586458995526-09ce6839babe", "Truck crane", "Ade Adebowale", "https://unsplash.com/photos/yellow-and-black-excavator-on-white-sand-during-daytime-DKr6BEdI2sE") },
   homeYard: { title: "Home: yard photo (Why Menuk)", group: "home", temp: u("photo-1770149683239-e22145da01ab", "Crane truck parked in a yard", "Bernd Dittrich", "https://unsplash.com/photos/a-white-crane-truck-parked-outdoors-near-trees-183kVHdJT_I") },
 
-  aboutHero: { title: "About: hero banner", group: "about", temp: u("photo-1630235547004-48640091f9e5", "Crane working on a road in Japan", "Se. Tsuchiya", "https://unsplash.com/photos/yellow-and-black-crane-near-building-during-daytime-7BUncfhNhSI") },
+  aboutHero: { title: "About: hero banner", group: "about", temp: u("photo-1743043254022-dd33ec3a2416", "Crane working on a city street", "Patrick", "https://unsplash.com/photos/a-crane-works-in-a-crowded-city-street-NEJ2bnwP66U") },
   aboutYard: { title: "About: yard photo", group: "about", temp: u("photo-1770149683239-e22145da01ab", "Crane truck parked in a yard", "Bernd Dittrich", "https://unsplash.com/photos/a-white-crane-truck-parked-outdoors-near-trees-183kVHdJT_I") },
   aboutOffice: { title: "About: office photo", group: "about", temp: u("photo-1760310936486-4dd450aab2a8", "Workshop wall with tools", "camera obscura", "https://unsplash.com/photos/workshop-wall-with-tools-and-workbench-v-LAxH7JSzI") },
   aboutTeam: { title: "About: team photo", group: "about", temp: u("photo-1670645948617-f06d0d4a92d0", "Tools hanging in a workshop", "Cecep Rahmat", "https://unsplash.com/photos/a-bunch-of-tools-are-hanging-on-a-wall-CuW79v6t51U") },
 
-  headerCranes: { title: "Page header: Cranes for Sale and brand pages", group: "headers", temp: u("photo-1642864258915-fa204759b23f", "Crane mounted on a truck", "Ernie Journeys", "https://unsplash.com/photos/a-crane-that-is-sitting-on-a-truck-GiQoWgtkNzQ") },
+  headerCranes: { title: "Page header: Cranes for Sale and brand pages", group: "headers", temp: u("photo-1743043254022-dd33ec3a2416", "Crane working on a city street", "Patrick", "https://unsplash.com/photos/a-crane-works-in-a-crowded-city-street-NEJ2bnwP66U") },
   headerSpareParts: { title: "Page header: Spare Parts", group: "headers", temp: u("photo-1766157669300-8ade8059b379", "Hydraulic cylinder close up", "Sergei Nikulin", "https://unsplash.com/photos/close-up-of-an-orange-hydraulic-cylinder-with-bolts-hlcmHZNTjP0") },
   headerServices: { title: "Page header: Services", group: "headers", temp: u("photo-1670121180530-cfcba4438038", "Cargo ship at a dock", "Nathan Cima", "https://unsplash.com/photos/a-large-cargo-ship-at-a-dock-MHXJ9p64Jw8") },
-  headerProjects: { title: "Page header: Projects", group: "headers", temp: u("photo-1638517300487-1a7312ef0a33", "Crane lifting a tall structure", "Feng Shan", "https://unsplash.com/photos/a-crane-is-lifting-a-tall-tower-into-the-air-9MjndzkFUC4") },
-  headerContact: { title: "Page header: Contact and Get a Quote", group: "headers", temp: u("photo-1781356857510-0be2172fecc1", "Mobile crane in an industrial yard", "Jindřich Krumhanzl", "https://unsplash.com/photos/yellow-crane-in-a-sunny-industrial-yard-6fSfmrjqulw") },
+  headerProjects: { title: "Page header: Projects", group: "headers", temp: u("photo-1586458995526-09ce6839babe", "Truck crane", "Ade Adebowale", "https://unsplash.com/photos/yellow-and-black-excavator-on-white-sand-during-daytime-DKr6BEdI2sE") },
+  headerContact: { title: "Page header: Contact and Get a Quote", group: "headers", temp: u("photo-1586458995526-09ce6839babe", "Truck crane", "Ade Adebowale", "https://unsplash.com/photos/yellow-and-black-excavator-on-white-sand-during-daytime-DKr6BEdI2sE") },
   headerDefault: { title: "Page header: other pages (FAQ, Sold, Privacy, Terms)", group: "headers", temp: u("photo-1593113616591-8baf0374ad42", "Crane against a blue sky", "Vick Bufano", "https://unsplash.com/photos/orange-and-black-crane-under-blue-sky-during-daytime--MpnfxtVelc") },
 
   serviceImportOnOrder: { title: "Service: Import on order", group: "services", temp: u("photo-1670121180530-cfcba4438038", "Cargo ship at a dock", "Nathan Cima", "https://unsplash.com/photos/a-large-cargo-ship-at-a-dock-MHXJ9p64Jw8") },
-  serviceInspection: { title: "Service: Pre-delivery inspection", group: "services", temp: u("photo-1642864258915-fa204759b23f", "Crane mounted on a truck", "Ernie Journeys", "https://unsplash.com/photos/a-crane-that-is-sitting-on-a-truck-GiQoWgtkNzQ") },
-  serviceHandover: { title: "Service: Delivery and handover", group: "services", temp: u("photo-1642927778267-4e8b787b325a", "Row of construction machines", "Izzuddin Azzam", "https://unsplash.com/photos/a-row-of-yellow-and-blue-construction-machines-HKBtu2w52DA") },
+  serviceInspection: { title: "Service: Pre-delivery inspection", group: "services", temp: u("photo-1586458995526-09ce6839babe", "Truck crane", "Ade Adebowale", "https://unsplash.com/photos/yellow-and-black-excavator-on-white-sand-during-daytime-DKr6BEdI2sE") },
+  serviceHandover: { title: "Service: Delivery and handover", group: "services", temp: u("photo-1770149683239-e22145da01ab", "Crane truck parked in a yard", "Bernd Dittrich", "https://unsplash.com/photos/a-white-crane-truck-parked-outdoors-near-trees-183kVHdJT_I") },
   serviceAfterSales: { title: "Service: After-sales and spare parts", group: "services", temp: u("photo-1637640125496-31852f042a60", "Box of wrenches and tools", "Isabela Kronemberger", "https://unsplash.com/photos/a-bunch-of-wrenches-and-other-tools-in-a-box-OegFhZfw6Ok") },
   serviceOperatorGuidance: { title: "Service: Operator guidance", group: "services", temp: u("photo-1743043254022-dd33ec3a2416", "Crane working on a city street", "Patrick", "https://unsplash.com/photos/a-crane-works-in-a-crowded-city-street-NEJ2bnwP66U") },
 
