@@ -18,6 +18,7 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
+    <>
     <header className="sticky top-0 z-30 border-b border-steel-100 bg-white/95 backdrop-blur">
       <div className="hidden bg-ink text-xs text-steel-200 md:block">
         <div className="container-x flex h-9 items-center justify-between">
@@ -65,6 +66,9 @@ export function Header() {
         </div>
       </div>
 
+    </header>
+
+      {/* Rendered outside <header>: its backdrop-blur would otherwise trap this fixed overlay inside the 64px header. */}
       {open && (
         <div className="fixed inset-0 z-50 flex flex-col bg-ink text-white lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="container-x flex h-16 items-center justify-between">
@@ -98,6 +102,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
