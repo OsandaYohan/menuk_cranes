@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { ImageSlot, SlotTag } from "@/components/ImageSlot";
+import { ImageSlot } from "@/components/ImageSlot";
 import { WhatsAppCallout } from "@/components/WhatsAppCallout";
 import { Section, SectionHeading } from "@/components/ui";
 import { importSteps, whyMenuk } from "@/lib/content";
 import { site } from "@/lib/site";
+import { getSiteImages, slotAlt } from "@/lib/siteImages";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -11,14 +12,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const images = await getSiteImages();
   return (
     <>
       {/* About uses the 16:9 hero slot (4:5 on mobile) */}
       <section className="relative bg-ink">
-        <ImageSlot ratio="16/9" ratioClassName="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]" alt="Menuk Cranes team and yard" label="About hero photo" priority className="opacity-30" compact />
+        <ImageSlot ratio="16/9" ratioClassName="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]" image={images.aboutHero} alt={slotAlt("aboutHero")} priority className="opacity-45" compact />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
-        <SlotTag text="Hero photo · 16:9 (4:5 on mobile) · 2400 × 1350" />
         <div className="absolute inset-0 flex items-end">
           <div className="container-x pb-10 sm:pb-14">
             <p className="eyebrow mb-2 text-brand">About Menuk Cranes</p>
@@ -42,9 +43,9 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <ImageSlot ratio="3/2" alt="Menuk Cranes yard" label="Yard photo" className="col-span-2 rounded-lg" sizes="(min-width: 1024px) 50vw, 100vw" />
-            <ImageSlot ratio="3/2" alt="Menuk Cranes office" label="Office photo" className="rounded-lg" sizes="25vw" />
-            <ImageSlot ratio="3/2" alt="Menuk Cranes team" label="Team photo" className="rounded-lg" sizes="25vw" />
+            <ImageSlot ratio="3/2" image={images.aboutYard} alt={slotAlt("aboutYard")} className="col-span-2 rounded-lg" sizes="(min-width: 1024px) 50vw, 100vw" />
+            <ImageSlot ratio="3/2" image={images.aboutOffice} alt={slotAlt("aboutOffice")} className="rounded-lg" sizes="25vw" />
+            <ImageSlot ratio="3/2" image={images.aboutTeam} alt={slotAlt("aboutTeam")} className="rounded-lg" sizes="25vw" />
           </div>
         </div>
       </Section>

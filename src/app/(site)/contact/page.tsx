@@ -23,7 +23,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={localBusinessJsonLd()} />
-      <PageHeader title="Contact Us" intro="Call, WhatsApp or visit our yard. We reply fastest on WhatsApp." crumbs={[{ label: "Contact" }]} />
+      <PageHeader slot="headerContact" title="Contact Us" intro="Call, WhatsApp or visit our yard. We reply fastest on WhatsApp." crumbs={[{ label: "Contact" }]} />
       <section className="py-12 sm:py-16">
         <div className="container-x">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <PageHeader title="Projects and Gallery" intro="Our cranes at work. Photos and videos from the field." crumbs={[{ label: "Projects" }]} />
+      <PageHeader slot="headerProjects" title="Projects and Gallery" intro="Our cranes at work. Photos and videos from the field." crumbs={[{ label: "Projects" }]} />
       <section className="py-12 sm:py-16">
         <div className="container-x">
           <Suspense fallback={<PlaceholderGrid />}>

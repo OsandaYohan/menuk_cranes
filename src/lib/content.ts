@@ -46,30 +46,35 @@ export const faqs = [
 export const services = [
   {
     id: "import-on-order",
+    image: "serviceImportOnOrder",
     title: "Import on order",
     text: "Can't find the crane you need in our stock? Tell us the brand, model or capacity and we will look for it in Japan for you.",
     points: ["Sourcing of Kato, Tadano and Kobelco cranes", "Condition checked before purchase", "Updates from purchase to arrival"],
   },
   {
     id: "inspection",
+    image: "serviceInspection",
     title: "Pre-delivery inspection",
     text: "Every crane can be inspected at our yard before you buy, with our team on hand to walk you through it.",
     points: ["Inspect the crane in person", "Discuss specifications with our team", "Extra photos and videos on request"],
   },
   {
     id: "handover",
+    image: "serviceHandover",
     title: "Delivery and handover",
     text: "We prepare the crane and its documents for handover so you can put it to work.",
     points: ["Import documents", "Handover at our yard", "Guidance on next steps"],
   },
   {
     id: "after-sales",
+    image: "serviceAfterSales",
     title: "After-sales and spare parts",
     text: "Genuine spare parts and technical support to keep your crane running after the sale.",
     points: ["Genuine spare parts", "Technical support", "Parts enquiries by photo or part number"],
   },
   {
     id: "operator-guidance",
+    image: "serviceOperatorGuidance",
     title: "Operator guidance",
     text: "Practical guidance on the controls and safety systems of the crane you buy.",
     points: ["Controls and safety systems", "Daily checks", "Support by phone and WhatsApp"],
@@ -77,10 +82,10 @@ export const services = [
 ] as const;
 
 export const partCategories = [
-  { title: "Filters", text: "Oil, fuel, air and hydraulic filters." },
-  { title: "Hydraulics", text: "Pumps, cylinders, seals, hoses and valves." },
-  { title: "Wire rope", text: "Hoist and boom wire rope." },
-  { title: "Engine parts", text: "Engine components and service parts." },
-  { title: "Electrical", text: "Sensors, switches, lighting and wiring." },
-  { title: "Tyres", text: "Tyres for rough terrain and truck cranes." },
+  { title: "Filters", image: "partsFilters", text: "Oil, fuel, air and hydraulic filters." },
+  { title: "Hydraulics", image: "partsHydraulics", text: "Pumps, cylinders, seals, hoses and valves." },
+  { title: "Wire rope", image: "partsWireRope", text: "Hoist and boom wire rope." },
+  { title: "Engine parts", image: "partsEngine", text: "Engine components and service parts." },
+  { title: "Electrical", image: "partsElectrical", text: "Sensors, switches, lighting and wiring." },
+  { title: "Tyres", image: "partsTyres", text: "Tyres for rough terrain and truck cranes." },
 ] as const;

@@ -46,7 +46,7 @@ Every image slot renders a neutral placeholder at its final ratio until a photo 
 | Spare parts category | 1:1 | 800 × 800 |
 | Brand logo | transparent PNG or SVG | 400 wide |
 
-Crane and project photos are uploaded in the Studio. Fixed photos (hero, headers, yard) go in `public/images/` and are passed to `ImageSlot` as `image="/images/…"`.
+Crane and project photos are uploaded in the Studio. Fixed photos (hero, page headers, yard, services, spare parts) currently use temporary Unsplash photos and are replaced in the Studio under **Website photos** (see `docs/temporary-photos.md`). Crane and project slots keep the neutral placeholder until real photos are uploaded.
 
 ## Deploy (Cloudflare Pages)
 

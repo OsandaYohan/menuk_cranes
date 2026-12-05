@@ -16,6 +16,10 @@ Menuk Cranes staff manage stock in Sanity Studio, which runs inside the website 
    `npx sanity dataset import sanity-seed/existing-cranes.ndjson production`
    Check their status and details before launch; delete any that are no longer in stock.
 
+## Replacing website photos (for staff)
+
+Open `/studio` → **Website photos**. Each field is one photo on the site (home banner, page headers, services, spare parts and so on). Upload a photo, set the focus point, and Publish. Empty fields keep the temporary photo listed in `docs/temporary-photos.md`.
+
 ## Adding a crane (for staff)
 
 Open `/studio` (for example https://menukcranes.com/studio), choose **Cranes in stock → +**, fill in brand, model, year, status and type, click **Generate** next to Web address, add specs and photos, then **Publish**.

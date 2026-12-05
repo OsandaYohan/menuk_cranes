@@ -4,7 +4,7 @@ import { CraneCard, CraneCardSkeleton } from "@/components/CraneCard";
 import { EmptyStock } from "@/components/EmptyStock";
 import { Faq, faqJsonLd } from "@/components/Faq";
 import { HeroSearch } from "@/components/HeroSearch";
-import { ImageSlot, SlotTag } from "@/components/ImageSlot";
+import { ImageSlot } from "@/components/ImageSlot";
 import { JsonLd } from "@/components/JsonLd";
 import { VideoSlot } from "@/components/VideoSlot";
 import { WhatsAppCallout } from "@/components/WhatsAppCallout";
@@ -15,8 +15,10 @@ import { brandBlurbs, faqs, importSteps, whyMenuk } from "@/lib/content";
 import { getAllCranes, getProjects } from "@/lib/data";
 import { brands } from "@/lib/options";
 import { site } from "@/lib/site";
+import { getSiteImages, slotAlt } from "@/lib/siteImages";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const images = await getSiteImages();
   return (
     <>
       <JsonLd data={faqJsonLd(faqs)} />
@@ -26,14 +28,13 @@ export default function HomePage() {
         <ImageSlot
           ratio="16/9"
           ratioClassName="aspect-[4/5] sm:aspect-[16/9] lg:aspect-auto lg:h-[min(80vh,760px)]"
-          alt="Crane at work"
-          label="Hero photo"
+          image={images.homeHero}
+          alt={slotAlt("homeHero")}
           priority
-          className="opacity-30"
+          className="opacity-45"
           compact
         />
         <div className="absolute inset-0 -z-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
-        <SlotTag text="Hero photo · 16:9 (4:5 on mobile) · 2400 × 1350" />
         <div className="absolute inset-0 flex items-end sm:items-center">
           <div className="container-x pb-10 sm:pb-0">
             <div className="max-w-3xl">
@@ -107,7 +108,7 @@ export default function HomePage() {
             </ul>
             <ButtonLink href="/about" variant="outline" className="mt-8">About Menuk Cranes</ButtonLink>
           </div>
-          <ImageSlot ratio="3/2" alt="Menuk Cranes yard in Makola" label="Yard photo" className="rounded-lg" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <ImageSlot ratio="3/2" image={images.homeYard} alt={slotAlt("homeYard")} className="rounded-lg" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </Section>
 

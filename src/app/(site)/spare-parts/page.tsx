@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Section, SectionHeading } from "@/components/ui";
 import { partCategories } from "@/lib/content";
+import { getSiteImages } from "@/lib/siteImages";
 import { brands } from "@/lib/options";
 
 export const metadata: Metadata = {
@@ -13,17 +14,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/spare-parts" },
 };
 
-export default function SparePartsPage() {
+export default async function SparePartsPage() {
+  const images = await getSiteImages();
   return (
     <>
-      <PageHeader title="Spare Parts" intro="Genuine spare parts and technical support for Kato, Tadano and Kobelco cranes." crumbs={[{ label: "Spare Parts" }]} />
+      <PageHeader slot="headerSpareParts" title="Spare Parts" intro="Genuine spare parts and technical support for Kato, Tadano and Kobelco cranes." crumbs={[{ label: "Spare Parts" }]} />
 
       <Section>
         <SectionHeading eyebrow="Categories" title="Parts we can supply" intro="Not sure what the part is called? Send us a photo or the part number and we will find it." />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {partCategories.map((c) => (
             <li key={c.title} className="flex gap-4 rounded-lg border border-steel-100 bg-white p-4">
-              <ImageSlot ratio="1/1" alt={`${c.title} spare parts`} className="w-24 shrink-0 rounded-md sm:w-28" compact />
+              <ImageSlot ratio="1/1" image={images[c.image]} sizes="112px" alt={`${c.title} spare parts`} className="w-24 shrink-0 rounded-md sm:w-28" compact />
               <div>
                 <h3 className="text-lg font-bold">{c.title}</h3>
                 <p className="mt-1 text-sm text-steel-700">{c.text}</p>

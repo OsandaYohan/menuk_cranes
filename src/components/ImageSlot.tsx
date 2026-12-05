@@ -37,7 +37,9 @@ export function ImageSlot({ ratio, image, alt, label, sizes = "100vw", priority,
 
   const src =
     typeof image === "string"
-      ? image
+      ? image.startsWith("https://images.unsplash.com/")
+        ? `${image}?w=${r.w}&auto=format`
+        : image
       : image?.asset
         ? urlFor(image).width(r.w).height(r.h).url()
         : null;
@@ -72,11 +74,3 @@ export function ImageSlot({ ratio, image, alt, label, sizes = "100vw", priority,
   );
 }
 
-/** Small label over a dark hero/header so the photo slot is visible while it is still a placeholder. */
-export function SlotTag({ text }: { text: string }) {
-  return (
-    <span className="absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded bg-white/10 px-2 py-1 text-[11px] text-steel-200 backdrop-blur">
-      <ImageIcon className="h-3.5 w-3.5" /> {text}
-    </span>
-  );
-}

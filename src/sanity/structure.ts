@@ -18,4 +18,9 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem("crane").title("All cranes"),
       S.documentTypeListItem("project").title("Projects and gallery"),
+      S.divider(),
+      S.listItem()
+        .title("Website photos")
+        .id("siteImages")
+        .child(S.document().schemaType("siteImages").documentId("siteImages").title("Website photos")),
     ]);

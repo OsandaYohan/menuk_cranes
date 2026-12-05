@@ -71,7 +71,7 @@ function BrandPage({ brand }: { brand: Brand }) {
   const name = labelFor(brands, brand);
   return (
     <>
-      <PageHeader title={`${name} Cranes for Sale`} intro={brandBlurbs[brand]} crumbs={[{ href: "/cranes", label: "Cranes for Sale" }, { label: name }]} />
+      <PageHeader slot="headerCranes" title={`${name} Cranes for Sale`} intro={brandBlurbs[brand]} crumbs={[{ href: "/cranes", label: "Cranes for Sale" }, { label: name }]} />
       <section className="py-12 sm:py-16">
         <div className="container-x">
           <div className="mb-8 flex flex-wrap gap-2">
