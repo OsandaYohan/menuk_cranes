@@ -23,3 +23,16 @@ export function whatsappLink(crane?: Pick<CraneCard, "brand" | "model" | "year" 
 }
 
 export const formatNumber = (n: number) => new Intl.NumberFormat("en-LK").format(n);
+
+/**
+ * Temporary photo per brand, shown until staff upload a main photo for the crane in Sanity.
+ * Free Unsplash photos (credits in docs/temporary-photos.md). Not photos of the actual unit.
+ */
+const tempCranePhotos: Record<string, string> = {
+  kato: "photo-1586458995526-09ce6839babe",
+  tadano: "photo-1743043254022-dd33ec3a2416",
+  kobelco: "photo-1770149683239-e22145da01ab",
+};
+export function tempCranePhoto(brand?: string) {
+  return `https://images.unsplash.com/${tempCranePhotos[brand ?? ""] ?? tempCranePhotos.kato}`;
+}

@@ -15,7 +15,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { WhatsAppCallout } from "@/components/WhatsAppCallout";
 import { FileIcon, PhoneIcon } from "@/components/icons";
 import { brandBlurbs } from "@/lib/content";
-import { craneName, craneTitle, formatNumber, typeLabel } from "@/lib/crane";
+import { craneName, craneTitle, formatNumber, tempCranePhoto, typeLabel } from "@/lib/crane";
 import { getAllCranes, getCrane } from "@/lib/data";
 import { brands, conditions, labelFor, type Brand } from "@/lib/options";
 import { site } from "@/lib/site";
@@ -154,7 +154,7 @@ function CraneDetailView({ crane }: { crane: CraneDetail }) {
 
       <section className="py-10 sm:py-14">
         <div className="container-x grid gap-10 lg:grid-cols-[3fr_2fr]">
-          <CraneGallery images={images} name={title} />
+          <CraneGallery images={images} name={title} fallback={tempCranePhoto(crane.brand)} />
 
           <div>
             <div className="flex flex-wrap items-center gap-3">

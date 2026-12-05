@@ -4,7 +4,13 @@ Phase 1 uses free photos from [Unsplash](https://unsplash.com) (Unsplash License
 
 **To replace one:** open `/studio` → **Website photos**, upload a photo in that field, and Publish. The site rebuilds and uses the new photo. An empty field keeps the temporary photo. The list of slots and temporary photos lives in `src/lib/siteImages.ts`.
 
-Crane and project photos are never filled with stock photos: a crane without photos shows a neutral placeholder.
+Project photos are never filled with stock photos. A crane without a main photo shows a temporary photo chosen by brand (set in `tempCranePhoto` in `src/lib/crane.ts`). It is not a photo of that unit. To replace it, open the crane in `/studio`, upload a **Main photo**, and Publish.
+
+| Brand | Temporary crane photo | Photographer |
+| --- | --- | --- |
+| Kato | [Truck crane](https://unsplash.com/photos/yellow-and-black-excavator-on-white-sand-during-daytime-DKr6BEdI2sE) | Ade Adebowale |
+| Tadano | [Crane working on a city street](https://unsplash.com/photos/a-crane-works-in-a-crowded-city-street-NEJ2bnwP66U) | Patrick |
+| Kobelco | [Crane truck parked in a yard](https://unsplash.com/photos/a-white-crane-truck-parked-outdoors-near-trees-183kVHdJT_I) | Bernd Dittrich |
 
 | Slot | Temporary photo | Photographer |
 | --- | --- | --- |
