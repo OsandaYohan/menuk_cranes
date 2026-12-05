@@ -1,8 +1,17 @@
 import type { NextConfig } from "next";
 
+/**
+ * Fully static site for Cloudflare Pages (free tier).
+ * `npm run build` writes the site to `out/`. Crane data is read from Sanity at build time;
+ * a Sanity webhook calls a Cloudflare Pages deploy hook to rebuild when staff publish.
+ * Old-URL redirects live in public/_redirects; the enquiry form API is functions/api/enquiry.ts.
+ */
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  images: {
+    loader: "custom",
+    loaderFile: "./src/sanity/imageLoader.ts",
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -10,26 +19,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
-  },
-  /** Old WordPress URLs, so Google rankings and shared links keep working. */
-  async redirects() {
-    const r = (source: string, destination: string) => ({ source, destination, permanent: true });
-    return [
-      r("/home-menuk-cranes", "/"),
-      r("/available-cranes", "/cranes"),
-      r("/contact-us", "/contact"),
-      r("/about-us", "/about"),
-      r("/kato", "/cranes/kato"),
-      r("/tadano", "/cranes/tadano"),
-      r("/kobelco", "/cranes/kobelco"),
-      r("/kato-kr-22h", "/cranes?q=KR-22H"),
-      r("/kobelco-rk-70", "/cranes?q=RK-70"),
-      r("/tadano-tr-80", "/cranes?q=TR-80"),
-      r("/rent-or-buy", "/cranes"),
-    ];
   },
 };
 

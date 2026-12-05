@@ -1,6 +1,6 @@
 # Menuk Cranes website
 
-Sales site for Menuk Cranes, importer of used Kato, Tadano and Kobelco cranes from Japan. Built with Next.js 16 (App Router, Cache Components), Tailwind CSS 4 and Sanity, hosted on Vercel.
+Sales site for Menuk Cranes, importer of used Kato, Tadano and Kobelco cranes from Japan. Built with Next.js 16 (App Router, static export), Tailwind CSS 4 and Sanity, hosted free on Cloudflare Pages.
 
 ## Run locally
 
@@ -8,6 +8,8 @@ Sales site for Menuk Cranes, importer of used Kato, Tadano and Kobelco cranes fr
 npm install
 cp .env.example .env.local   # fill in at least NEXT_PUBLIC_SANITY_PROJECT_ID
 npm run dev                  # http://localhost:3000, Studio at /studio
+npm run build                # static site in out/
+npx wrangler pages dev out   # serve out/ with the enquiry function and _redirects, like Cloudflare
 ```
 
 Without a Sanity project ID the site still runs and shows empty stock states.
@@ -21,8 +23,8 @@ Without a Sanity project ID the site still runs and shows empty stock states.
 | Contact details, nav | `src/lib/site.ts` |
 | Fixed copy (FAQ, services, brand blurbs) | `src/lib/content.ts` |
 | Brand, type and status lists | `src/lib/options.ts` |
-| Forms | `src/components/EnquiryForm.tsx`, `src/app/api/enquiry/route.ts` |
-| Old URL redirects | `next.config.ts` |
+| Forms | `src/components/EnquiryForm.tsx`, `functions/api/enquiry.ts` (Cloudflare Pages Function) |
+| Old URL redirects, Studio rewrite | `public/_redirects` |
 
 ## Site rules
 
@@ -46,6 +48,8 @@ Every image slot renders a neutral placeholder at its final ratio until a photo 
 
 Crane and project photos are uploaded in the Studio. Fixed photos (hero, headers, yard) go in `public/images/` and are passed to `ImageSlot` as `image="/images/…"`.
 
-## Deploy
+## Deploy (Cloudflare Pages)
 
-Import the repo in Vercel, add the variables from `.env.example`, then follow `docs/sanity.md` and `docs/forms.md`.
+- Build command `npm run build`, output directory `out`, Node 20 or newer (`NODE_VERSION=22`).
+- Add the variables from `.env.example` in Pages → Settings → Variables and secrets.
+- Crane data is read from Sanity during the build. A Sanity webhook calls a Pages deploy hook so the site rebuilds when staff publish. See `docs/sanity.md` and `docs/forms.md`.

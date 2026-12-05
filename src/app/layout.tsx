@@ -14,7 +14,12 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  openGraph: { siteName: site.name, locale: "en_LK", type: "website" },
+  openGraph: {
+    siteName: site.name,
+    locale: "en_LK",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Menuk Cranes: Japanese cranes for sale in Sri Lanka" }],
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#0e1822" };

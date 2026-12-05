@@ -24,6 +24,9 @@ import { urlFor } from "@/sanity/image";
 
 const isBrand = (slug: string): slug is Brand => brands.some((b) => b.value === slug);
 
+/** Static export: only brands and cranes known at build time exist. */
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const cranes = await getAllCranes();
   return [...brands.map((b) => ({ slug: b.value })), ...cranes.map((c) => ({ slug: c.slug }))];

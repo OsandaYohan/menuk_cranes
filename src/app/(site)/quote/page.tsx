@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageHeader } from "@/components/PageHeader";
+import { QuoteForm } from "@/components/QuoteForm";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { craneTitle } from "@/lib/crane";
 import { getAllCranes } from "@/lib/data";
@@ -13,14 +14,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/quote" },
 };
 
-export default function QuotePage({ searchParams }: PageProps<"/quote">) {
+export default async function QuotePage() {
+  const stock = (await getAllCranes()).filter((c) => c.status !== "sold");
+  const options = stock.map((c) => ({ slug: c.slug, label: `${craneTitle(c)}${c.reference ? `, ref ${c.reference}` : ""}` }));
   return (
     <>
       <PageHeader title="Get a Quote" intro="Tell us which crane you are interested in and we will get back to you with a price." crumbs={[{ label: "Get a Quote" }]} />
       <section className="py-12 sm:py-16">
         <div className="container-x grid gap-10 lg:grid-cols-[3fr_2fr]">
           <Suspense fallback={<EnquiryForm kind="quote" />}>
-            <QuoteForm searchParams={searchParams} />
+            <QuoteForm options={options} />
           </Suspense>
           <aside className="space-y-4">
             <div className="rounded-lg bg-ink p-6 text-white">
@@ -37,12 +40,4 @@ export default function QuotePage({ searchParams }: PageProps<"/quote">) {
       </section>
     </>
   );
-}
-
-async function QuoteForm({ searchParams }: { searchParams: PageProps<"/quote">["searchParams"] }) {
-  const [{ crane: slug }, cranes] = await Promise.all([searchParams, getAllCranes()]);
-  const stock = cranes.filter((c) => c.status !== "sold");
-  const label = (c: (typeof stock)[number]) => `${craneTitle(c)}${c.reference ? `, ref ${c.reference}` : ""}`;
-  const selected = typeof slug === "string" ? stock.find((c) => c.slug === slug) : undefined;
-  return <EnquiryForm kind="quote" title="Quote request" crane={selected ? label(selected) : undefined} craneOptions={stock.map(label)} />;
 }

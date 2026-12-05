@@ -3,6 +3,8 @@ import { getAllCranes } from "@/lib/data";
 import { brands } from "@/lib/options";
 import { site } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cranes = await getAllCranes();
   const pages = ["", "/cranes", "/cranes/sold", "/spare-parts", "/services", "/about", "/projects", "/contact", "/quote", "/faq", "/privacy", "/terms"];
