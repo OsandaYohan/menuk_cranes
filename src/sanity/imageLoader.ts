@@ -1,9 +1,9 @@
 /**
- * next/image loader for the static export. Sanity CDN URLs are resized by Sanity
- * (keeping the slot's crop ratio); local files under /public are served as they are.
+ * next/image loader for the static export. Sanity CDN and Unsplash URLs are resized by
+ * their CDNs (keeping the slot's crop ratio); local files under /public are served as they are.
  */
 export default function imageLoader({ src, width, quality }: { src: string; width: number; quality?: number }) {
-  if (!src.startsWith("https://cdn.sanity.io/")) return src;
+  if (!src.startsWith("https://cdn.sanity.io/") && !src.startsWith("https://images.unsplash.com/")) return src;
   const url = new URL(src);
   const w = Number(url.searchParams.get("w"));
   const h = Number(url.searchParams.get("h"));

@@ -1,23 +1,25 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ImageSlot, SlotTag } from "./ImageSlot";
+import { getSiteImages, slotAlt, type ImageSlotKey } from "@/lib/siteImages";
+import { ImageSlot } from "./ImageSlot";
 
 type Crumb = { href?: string; label: string };
 
-/** Top of inner pages: a 3:1 header photo slot (shorter on mobile) with the title over it. */
-export function PageHeader({ title, intro, crumbs, eyebrow, imageLabel }: { title: string; intro?: ReactNode; crumbs?: Crumb[]; eyebrow?: string; imageLabel?: string }) {
+/** Top of inner pages: a 3:1 header photo (taller on mobile) with the title over it. Photo set in Sanity → Website photos. */
+export async function PageHeader({ title, intro, crumbs, eyebrow, slot = "headerDefault" }: { title: string; intro?: ReactNode; crumbs?: Crumb[]; eyebrow?: string; slot?: ImageSlotKey }) {
+  const images = await getSiteImages();
   return (
     <section className="relative bg-ink">
       <ImageSlot
         ratio="3/1"
         ratioClassName="aspect-[3/2] sm:aspect-[3/1]"
-        alt={`${title} header photo`}
-        label={imageLabel ?? "Page header photo"}
-        className="opacity-25"
+        image={images[slot]}
+        alt={slotAlt(slot)}
+        priority
+        className="opacity-40"
         compact
       />
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
-      <SlotTag text="Header photo · 3:1 · 2400 × 800" />
       <div className="absolute inset-0 flex items-end">
         <div className="container-x pb-8 sm:pb-12">
           {crumbs && (

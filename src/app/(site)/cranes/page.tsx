@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function CranesPage() {
   return (
     <>
-      <PageHeader title="Cranes for Sale" intro="Used Japanese cranes in stock at our yard and arriving from Japan. Contact us for prices." crumbs={[{ label: "Cranes for Sale" }]} />
+      <PageHeader slot="headerCranes" title="Cranes for Sale" intro="Used Japanese cranes in stock at our yard and arriving from Japan. Contact us for prices." crumbs={[{ label: "Cranes for Sale" }]} />
       <section className="py-12 sm:py-16">
         <div className="container-x">
           <Suspense fallback={<CatalogueSkeleton />}>

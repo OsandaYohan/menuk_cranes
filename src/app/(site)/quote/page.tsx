@@ -19,7 +19,7 @@ export default async function QuotePage() {
   const options = stock.map((c) => ({ slug: c.slug, label: `${craneTitle(c)}${c.reference ? `, ref ${c.reference}` : ""}` }));
   return (
     <>
-      <PageHeader title="Get a Quote" intro="Tell us which crane you are interested in and we will get back to you with a price." crumbs={[{ label: "Get a Quote" }]} />
+      <PageHeader slot="headerContact" title="Get a Quote" intro="Tell us which crane you are interested in and we will get back to you with a price." crumbs={[{ label: "Get a Quote" }]} />
       <section className="py-12 sm:py-16">
         <div className="container-x grid gap-10 lg:grid-cols-[3fr_2fr]">
           <Suspense fallback={<EnquiryForm kind="quote" />}>
